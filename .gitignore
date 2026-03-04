@@ -1,0 +1,22 @@
+# Framework
+esp-idf/
+
+# ESP-IDF ignore files
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/sdkconfig.defaults
+firmware/managed_components/
+firmware/dependencies.lock
+
+# Certificates (if sensitive, but here they are for the local AP)
+# main/certs/*.pem
+
+# Temporary files
+build.bat
+*.tmp
+.DS_Store
+.vscode/
+.idea/
+*.bak
+*.log
