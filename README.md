@@ -1,66 +1,61 @@
-# ESP32-S3 WebRTC RTC Dashboard
+# ESP32-S3 WebRTC Dashboard
 
-A professional, self-contained WebRTC-based communication system for the ESP32-S3. This project transforms your ESP32-S3 into a real-time communication server, hosting a secure web dashboard for peer-to-peer video/audio calls and instant messaging within your local network.
+A high-performance, standalone WebRTC-based communication system for the ESP32-S3. This project leverages the ESP-IDF framework to host a secure, real-time communication dashboard for local peer-to-peer video/audio calls and instant messaging.
 
 ## 🚀 Features
 
-- **Real-time WebRTC Communication**: High-performance peer-to-peer video and audio streaming directly between browsers.
-- **Self-Hosted Signaling Server**: Integrated WebSocket-based signaling server running on the ESP32-S3 to manage peer connections.
-- **Secure Communication**: Built-in support for HTTPS and SSL, ensuring secure access to camera and microphone peripherals.
-- **Interactive Dashboard**: A modern, dark-themed UI hosted via SPIFFS, featuring:
-  - Peer discovery and management.
-  - Real-time instant messaging (Chat).
-  - One-click video/audio call initiation and management.
-  - Configurable call settings (Low bandwidth 240p mode, Audio-only mode).
-- **Comprehensive Diagnostics**: Real-time system status monitoring (Wi-Fi, HTTPS, SPIFFS, WebSocket, and Peripheral status).
+- **Real-time WebRTC Communication**: Peer-to-peer video and audio streaming directly between browsers.
+- **Integrated Signaling Server**: Embedded WebSocket server for seamless peer discovery and call signaling.
+- **Secure HTTPS Access**: Pre-configured with SSL/TLS certificates for browser peripheral access (camera/mic).
+- **Responsive Dashboard UI**: A modern, dark-themed interface with:
+  - Dynamic Peer Discovery & Management.
+  - Real-time Instant Messaging (Chat).
+  - One-click Video/Audio Call management.
+  - Configurable call modes (240p/Audio-only).
+- **System Diagnostics**: Real-time monitoring of Wi-Fi, SPIFFS, and RTC connection status.
 
-## 🛠 Hardware Requirements
+## 🖼 Screenshots
 
-- **ESP32-S3 Development Board** (e.g., ESP32-S3-WROOM-1).
-- (Optional) External camera or microphone modules if not using built-in browser peripherals for testing.
+| Browser Permissions | Incoming Call Notification | Active WebRTC Session |
+| :---: | :---: | :---: |
+| ![Permissions](docs/permissions.png) | ![Incoming](docs/incoming.png) | ![Active Session](docs/active.png) |
 
-## 💻 Software Prerequisites
+## 🛠 Hardware & Software
 
-- **ESP-IDF** (v5.0 or later recommended).
-- A modern web browser with WebRTC support (Chrome, Firefox, Edge).
+- **Hardware**: ESP32-S3 Development Board (WROOM-1).
+- **Firmware**: Built with ESP-IDF (v5.1+).
+- **Browser**: Chrome, Firefox, or Edge with WebRTC support.
 
-## 🔧 Setup and Installation
+## 🔧 Installation & Setup
 
-1. **Clone the Repository**:
+1. **Clone the repository**:
    ```bash
    git clone https://github.com/ZayedOfficial/esp32-s3-webrtc-chat.git
    cd esp32-s3-webrtc-chat
    ```
 
 2. **Set up ESP-IDF Environment**:
-   Follow the standard [ESP-IDF Getting Started Guide](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html) to set up your environment.
-
-3. **Configure Wi-Fi**:
-   Open `main/app_main.c` and update the `wifi_init_ap` function with your desired SSID and Password:
-   ```c
-   strcpy((char *)wifi_config.ap.ssid, "YourSSID");
-   strcpy((char *)wifi_config.ap.password, "YourPassword");
+   ```bash
+   # Windows
+   cd esp-idf
+   .\export.ps1
+   cd ..\firmware
    ```
 
-4. **Build and Flash**:
+3. **Configure & Build**:
    ```bash
    idf.py build
    idf.py -p <PORT> flash monitor
    ```
 
-## 📖 Usage
+4. **Accessing the Dashboard**:
+   - Connect to the Wi-Fi AP: `esp` (Password: `password`).
+   - Open browser: `https://192.168.4.1/`.
+   - *Accept the self-signed certificate warning.*
 
-1. Connect your computer or mobile device to the Wi-Fi access point created by the ESP32-S3 (Default: `ESP32S3-RTC`).
-2. Open your browser and navigate to `https://192.168.4.1/`.
-   - *Note: You may need to accept the self-signed certificate warning.*
-3. Enter your name and click **Join**.
-4. You will see other connected peers in the list. Click **Start Call** to initiate a WebRTC session.
+## 📜 License
 
-## 🖼 Screenshots
-
-| Dashboard Overview | Incoming Call | Active Session |
-| :---: | :---: | :---: |
-| ![Overview](https://raw.githubusercontent.com/ZayedOfficial/esp32-s3-webrtc-chat/main/docs/overview.png) | ![Incoming](https://raw.githubusercontent.com/ZayedOfficial/esp32-s3-webrtc-chat/main/docs/incoming.png) | ![Active](https://raw.githubusercontent.com/ZayedOfficial/esp32-s3-webrtc-chat/main/docs/active.png) |
+This project is licensed under the [MIT License](LICENSE).
 
 ---
-*Developed by [Zayed Rehman](https://github.com/ZayedOfficial)*
+*Created by [Zayed Rehman](https://github.com/ZayedOfficial)*
