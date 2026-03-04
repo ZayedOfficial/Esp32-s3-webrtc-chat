@@ -1,7 +1,7 @@
 # Framework
 esp-idf/
 
-# ESP-IDF ignore files
+# ESP-IDF Build & Config
 firmware/build/
 firmware/sdkconfig
 firmware/sdkconfig.old
@@ -9,10 +9,11 @@ firmware/sdkconfig.defaults
 firmware/managed_components/
 firmware/dependencies.lock
 
-# Certificates (if sensitive, but here they are for the local AP)
+# Certificates
 # main/certs/*.pem
 
-# Temporary files
+# Temporary & Cache
+firmware/.cache/
 build.bat
 *.tmp
 .DS_Store
@@ -20,3 +21,6 @@ build.bat
 .idea/
 *.bak
 *.log
+node_modules/
+dist/
+out/
